@@ -69,7 +69,42 @@ body {
 .profile-name h1 {
   font-size: 13px;
 }
-.share-container {
+.share-wrapper {
+  position: relative;
+}
+.share-popup {
+  display: none;
+  align-items: center;
+  gap: 20px;
+  background-color: hsl(217, 19%, 35%);
+  padding: 10px 20px;
+  border-radius: 8px;
+  position: absolute;
+  transform: translateX(-40%);
+  bottom: 50px;
+}
+.share-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px;
+  border-style: solid;
+  border-color: hsl(217, 19%, 35%) transparent transparent transparent;
+}
+.share-popup p {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: hsl(212, 23%, 69%);
+  font-size: 10px;
+}
+.share-popup img {
+  width: 16px;
+  height: auto;
+  cursor: pointer;
+}
+.share-icon-container {
   background-color: hsla(212, 23%, 69%, 0.432);
   padding: 10px;
   width: 30px;
@@ -79,4 +114,13 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+.share-icon-container.active {
+  background-color: hsl(214, 17%, 51%);
+}
+.share-icon-container.active img {
+  filter: brightness(100);
+}
+.share-popup.active {
+  display: flex;
 }
