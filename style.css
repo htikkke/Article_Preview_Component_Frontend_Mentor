@@ -19,7 +19,7 @@ body {
   min-height: 250px;
   height: auto;
   background-color: white;
-  border-radius: 10px;
+  border-radius: 20px;
   box-shadow: 2px 10px 30px rgba(0, 0, 0, 0.1);
   display: grid;
   grid-template-columns: 36% 64%;
@@ -34,6 +34,7 @@ body {
   object-fit: cover;
   object-position: left;
   display: block;
+  border-radius: 20px 0 0 20px;
 }
 .panel-2 {
   padding: 33px;
@@ -44,6 +45,7 @@ body {
 .panel-2 h1 {
   font-size: 21px;
   color: hsl(217, 19%, 35%);
+  font-weight: 700;
 }
 .panel-2 p {
   font-size: 13px;
@@ -123,4 +125,51 @@ body {
 }
 .share-popup.active {
   display: flex;
+}
+.profile-container-mobile {
+  display: none;
+}
+@media screen and (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+    margin: 20px;
+  }
+  .panel-1 img {
+    border-radius: 20px 20px 0 0;
+    height: 250px;
+  }
+  .panel-2 h1 {
+    font-size: 17px;
+  }
+  .footer.active {
+    background-color: hsl(217, 19%, 35%);
+    margin: 0 -33px -33px -33px;
+    padding: 20px 33px;
+    border-radius: 0 0 20px 20px;
+  }
+  .footer.active .profile-container {
+    display: none;
+  }
+  .footer.active .share-popup {
+    display: flex;
+    position: static;
+    transform: none;
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+  .footer.active .share-popup p {
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+  .footer.active .share-popup::after {
+    display: none;
+  }
+  .footer.active .share-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+  }
 }
